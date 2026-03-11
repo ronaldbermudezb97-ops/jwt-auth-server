@@ -1,0 +1,7 @@
+openssl genrsa --out keypair.pem 2048
+openssl rsa -in keypair.pem -pubout -out public.pem
+openssl pkcs8 -topk8 -inform PEM -nocrypt -in keypair.pem -out private.pem
+
+
+comando docker para bp :
+docker run -d --name postgres-db -e POSTGRES_USER=admin -e POSTGRES_PASSWORD=1234 -e POSTGRES_DB=DbPostgres -p 5436:5432 postgres
